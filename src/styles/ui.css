@@ -1,0 +1,220 @@
+/* ---------- Окно ---------- */
+.window { height: 100%; display: flex; flex-direction: column; background: var(--bg-window); min-width: 600px; min-height: 560px; }
+.titlebar { height: 40px; flex: none; display: flex; align-items: center; gap: 8px; padding-left: 12px; background: var(--bg-bar); border-bottom: 1px solid var(--line-hair); -webkit-app-region: drag; user-select: none; }
+.titlebar-icon { width: 14px; height: 14px; display: block; }
+.titlebar-icon svg, .logo-svg { display: block; }
+.titlebar-name { font: 500 13px/16px var(--font-body); color: var(--text-secondary); }
+.titlebar-spacer { flex: 1; }
+.winctl { display: flex; height: 100%; -webkit-app-region: no-drag; }
+.winctl button { width: 46px; height: 40px; border: 0; background: transparent; color: var(--text-primary); display: grid; place-items: center; }
+.winctl button:hover { background: var(--bg-hover); }
+.winctl button:active { background: var(--bg-pressed); }
+.winctl button.close:hover { background: #c42b1c; }
+.winctl button:focus-visible { outline-offset: -3px; }
+
+.window-body { flex: 1; min-height: 0; padding: 12px; display: flex; }
+.panel { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; border: var(--border-hair) solid var(--line-hair); background: var(--bg-window); }
+.panel-head, .panel-foot { flex: none; display: flex; justify-content: space-between; gap: 16px; color: var(--text-label); }
+.panel-head { padding: 16px 24px; border-bottom: 1px solid var(--line-hair); }
+.panel-foot { padding: 6px 24px; border-top: 1px solid var(--line-hair); align-items: center; }
+.foot-btn { padding: 4px 12px; margin: 0; background: transparent; color: var(--accent); border: 0; border-radius: var(--radius-control); font: 500 12px/16px var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.foot-btn:hover { background: var(--bg-hover); text-decoration: underline; text-underline-offset: 3px; }
+.foot-btn:active { background: var(--bg-pressed); }
+.panel-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 12px; }
+.column { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.heading-group { display: flex; flex-direction: column; gap: 5px; }
+.stack-4 { display: flex; flex-direction: column; gap: 4px; }
+
+/* Угловые метки: 14px, 2px, Г-образные, внутри рамки */
+.tick { position: absolute; width: 14px; height: 14px; border: 0 solid var(--text-primary); pointer-events: none; z-index: 1; }
+.tick.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.tick.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.tick.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.tick.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* ---------- Logo (Lockup) ---------- */
+.logo { display: inline-flex; align-items: center; gap: 16px; align-self: flex-start; }
+.logo-mark { width: 56px; height: 56px; display: block; }
+.logo-rule { width: 1px; height: 56px; background: var(--line-hair); }
+.logo-word { font: 700 28px/36px var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+
+/* ---------- Button ---------- */
+.btn { min-height: 48px; padding: 0 24px; border: var(--border-control) solid transparent; border-radius: var(--radius-control); font: 600 16px/20px var(--font-body); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-primary { background: var(--accent); color: var(--text-on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:active { background: var(--accent-pressed); }
+.btn-secondary { background: transparent; color: var(--text-primary); border-color: var(--bg-surface); }
+.btn-secondary:hover { background: var(--bg-hover); border-color: var(--bg-hover); }
+.btn-secondary:active { background: var(--bg-pressed); border-color: var(--bg-pressed); }
+.btn-ghost { background: transparent; color: var(--text-primary); }
+.btn-ghost:hover { background: var(--bg-hover); }
+.btn-ghost:active { background: var(--bg-pressed); }
+.btn:disabled { background: var(--disabled-bg); color: var(--disabled-text); border-color: transparent; cursor: not-allowed; }
+.btn-secondary:disabled { border-color: var(--disabled-border); background: transparent; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 16px; }
+
+/* ---------- Checkbox ---------- */
+.checkbox { position: relative; display: flex; gap: 16px; align-items: center; cursor: pointer; min-height: 26px; align-self: flex-start; }
+.consent-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.consent { min-width: 229px; display: flex; flex-direction: column; gap: 5px; }
+.consent-hint.is-hidden { visibility: hidden; }
+.checkbox input { position: absolute; opacity: 0; width: 24px; height: 24px; margin: 0; }
+.checkbox-box { flex: none; width: 24px; height: 24px; border: var(--border-control) solid var(--line-control); border-radius: var(--radius-control); display: grid; place-items: center; color: var(--text-on-accent); background: var(--bg-surface); }
+.checkbox input:checked + .checkbox-box { background: var(--accent); border-color: var(--accent); }
+.checkbox input:focus-visible + .checkbox-box { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+/* ---------- Input ---------- */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.input { height: 48px; padding: 0 16px; background: var(--bg-surface); border: var(--border-control) solid var(--line-control); border-radius: var(--radius-control); font: 400 15px/24px var(--font-body); color: var(--text-primary); }
+.input::placeholder { color: var(--text-secondary); opacity: 1; }
+.input:focus { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.input.is-error { border-color: var(--danger-fg); }
+.field-hint { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+.field-hint.is-error { color: var(--danger-fg); }
+.field-glyph { flex: none; width: 16px; height: 16px; display: grid; place-items: center; background: var(--danger-fg); color: var(--text-on-accent); font: 700 12px/16px var(--font-mono); }
+
+/* ---------- InfoCell / Banner ---------- */
+.cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.info-cell { background: var(--bg-surface); border: 1px solid var(--line-hair); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.info-head { display: flex; align-items: center; gap: 12px; color: var(--text-label); }
+.info-label { flex: 1; }
+.info-marker { width: 8px; height: 8px; background: var(--accent); }
+.banner { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border: 1px solid var(--tone-fg); background: var(--tone-bg); }
+.banner p { color: var(--text-primary); }
+.banner-mark { flex: none; width: 20px; height: 20px; display: grid; place-items: center; background: var(--tone-fg); color: var(--text-on-accent); font: 700 12px/16px var(--font-mono); }
+
+/* ---------- Данные ---------- */
+.data-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid var(--line-hair); }
+.data-param { color: var(--text-secondary); }
+.data-value { text-align: right; margin-left: auto; }
+.data-row.is-error .data-value { color: var(--danger-fg); }
+
+/* ---------- Шаги ---------- */
+.check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.check-step { display: flex; align-items: center; gap: 12px; padding: 8px 0; min-height: 40px; }
+.check-glyph { display: grid; color: var(--text-secondary); }
+.check-label { flex: 1; }
+.check-note { color: var(--text-secondary); text-align: right; }
+.st-done .check-glyph { color: var(--success-fg); }
+.st-failed .check-glyph { color: var(--danger-fg); }
+.st-running .check-glyph { color: var(--accent); }
+.st-pending .check-label, .st-skipped .check-label { color: var(--text-secondary); }
+
+/* ---------- Progress ---------- */
+.progress { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; height: 12px; }
+.progress i { background: var(--line-dim); }
+.progress i.on { background: var(--accent); }
+
+/* ---------- Verdict ---------- */
+.verdict { position: relative; background: var(--tone-bg); border: 1px solid var(--tone-fg); }
+.verdict.is-dashed { border-style: dashed; }
+.verdict-inner { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.verdict-head { display: flex; gap: 16px; align-items: flex-start; }
+.verdict-glyph { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--tone-fg); color: var(--text-on-accent); }
+.verdict-titles { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.verdict-rule { width: 100%; height: 1px; margin: 0; border: 0; background: var(--line-hair); }
+.t-verdict { color: var(--tone-fg); }
+.tone-info { --tone-bg: var(--info-bg); --tone-fg: var(--info-fg); }
+.tone-warning { --tone-bg: var(--warning-bg); --tone-fg: var(--warning-fg); }
+.tone-danger { --tone-bg: var(--danger-bg); --tone-fg: var(--danger-fg); }
+.tone-success { --tone-bg: var(--success-bg); --tone-fg: var(--success-fg); }
+.tone-violet { --tone-bg: var(--violet-bg); --tone-fg: var(--violet-fg); }
+.tone-teal { --tone-bg: var(--teal-bg); --tone-fg: var(--teal-fg); }
+.tone-neutral { --tone-bg: var(--neutral-bg); --tone-fg: var(--neutral-fg); }
+
+/* ---------- Confidence ---------- */
+.meter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.meter-label { color: var(--text-secondary); }
+.meter-cells { display: flex; gap: 4px; }
+.meter-cells i { width: 24px; height: 8px; background: var(--meter-empty); }
+.meter-cells i.fill { background: var(--tone-fg); }
+.meter-word { color: var(--text-primary); }
+
+/* ---------- Details ---------- */
+.details { display: flex; flex-direction: column; gap: 12px; }
+.details-toggle { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 24px; padding: 0; background: transparent; border: 0; color: var(--accent); font: 600 16px/20px var(--font-body); }
+.details-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
+.details-body { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- Навигатор ---------- */
+.nav-group { display: flex; flex-direction: column; gap: 12px; }
+.nav-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 700px) { .t-title { font-size: 32px; line-height: 40px; } .panel-scroll { padding: 24px; } .panel-head, .panel-foot { padding-left: 16px; padding-right: 16px; } }
+
+
+/* ---------- Микроанимации ----------
+   Принцип: быстро (120–240 мс), только transform/opacity/цвет, ничего не мешает чтению.
+   Все анимации выключаются при prefers-reduced-motion (см. низ файла). */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.4); } 60% { transform: scale(1.15); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-5px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes blink { 0%, 100% { background: var(--line-dim); } 50% { background: var(--accent); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tick-in { from { opacity: 0; transform: translate(var(--tx, 0), var(--ty, 0)); } to { opacity: 1; transform: none; } }
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Смена экрана: блоки колонки появляются по очереди */
+.column > * { animation: rise var(--dur-slow) var(--ease-out) backwards; }
+.column > :nth-child(2) { animation-delay: 40ms; }
+.column > :nth-child(3) { animation-delay: 80ms; }
+.column > :nth-child(4) { animation-delay: 120ms; }
+.column > :nth-child(5) { animation-delay: 160ms; }
+.column > :nth-child(n+6) { animation-delay: 200ms; }
+
+/* Угловые метки «защёлкиваются» на место */
+.tick { animation: tick-in 420ms var(--ease-out) backwards; }
+.tick.tl { --tx: -6px; --ty: -6px; } .tick.tr { --tx: 6px; --ty: -6px; }
+.tick.bl { --tx: -6px; --ty: 6px; } .tick.br { --tx: 6px; --ty: 6px; }
+
+/* Кнопки и ссылки */
+.btn { transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.btn:not(:disabled):active { transform: translateY(1px) scale(0.985); }
+.foot-btn, .winctl button, .details-toggle { transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+
+/* Чекбокс */
+.checkbox-box { transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.checkbox:hover .checkbox-box { border-color: var(--text-secondary); }
+.checkbox:active .checkbox-box { transform: scale(0.92); }
+.checkbox-tick { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 200ms var(--ease-out) backwards; }
+.consent-hint { transition: opacity var(--dur-med) var(--ease-out); }
+.consent-hint.is-hidden { opacity: 0; }
+
+/* Поле ввода */
+.input { transition: border-color var(--dur-fast) var(--ease-out), outline-offset var(--dur-fast) var(--ease-out); }
+.input.is-error { animation: shake 360ms var(--ease-out); }
+.field-hint.is-error { animation: fade var(--dur-med) var(--ease-out); }
+
+/* Баннеры и карточки */
+.banner { animation: rise var(--dur-slow) var(--ease-out) backwards; }
+.info-cell { transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+.info-cell:hover { border-color: var(--text-secondary); }
+
+/* Прогресс: заполнение сегментов и «курсор» на следующем */
+.progress i { transition: background-color var(--dur-med) var(--ease-out); }
+.progress i.next { animation: blink 1s ease-in-out infinite; }
+
+/* Шаги проверки: значок «выскакивает» при смене состояния */
+.check-glyph svg { animation: pop var(--dur-med) var(--ease-out) backwards; }
+.st-running .check-glyph svg { animation: pulse 1.2s ease-in-out infinite; }
+.st-pending .check-glyph svg, .st-skipped .check-glyph svg { animation: none; }
+.check-note { animation: fade var(--dur-med) var(--ease-out) backwards; }
+
+/* Результат */
+.verdict-glyph { animation: pop 360ms var(--ease-out) 120ms backwards; }
+.meter-cells i.fill { transform-origin: left center; animation: grow 320ms var(--ease-out) backwards; }
+.meter-cells i.fill:nth-child(1) { animation-delay: 220ms; }
+.meter-cells i.fill:nth-child(2) { animation-delay: 300ms; }
+.meter-cells i.fill:nth-child(3) { animation-delay: 380ms; }
+
+/* Подробности */
+.details-chevron { transition: transform var(--dur-med) var(--ease-out); }
+.details-toggle[aria-expanded="true"] .details-chevron { transform: rotate(180deg); }
+.details-body { animation: unfold var(--dur-med) var(--ease-out) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

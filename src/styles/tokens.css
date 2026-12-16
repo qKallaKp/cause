@@ -1,0 +1,49 @@
+/* Токены выгружены из Figma: коллекции UI и UI / Layout (тёмная тема). */
+:root {
+  --bg-canvas: #0a0b0d;
+  --bg-window: #0e1013;
+  --bg-bar: #171a20;
+  --bg-surface: #161920;
+  --bg-hover: #20242c;
+  --bg-pressed: #2a2f38;
+
+  --line-hair: #454955;
+  --line-dim: #2c303a;
+  --line-control: #f3f3f4;
+
+  --text-primary: #f3f3f4;
+  --text-secondary: #bcbfc7;
+  --text-label: #bcbfc7;
+  --text-on-accent: #0d0e10;
+
+  --accent: #ff5a1f;
+  --accent-hover: #ff7a4a;
+  --accent-pressed: #e84a10;
+  --focus-ring: #f3f3f4;
+
+  --disabled-bg: #23262d;
+  --disabled-border: #5a5e68;
+  --disabled-text: #a5a8b0;
+
+  --meter-empty: #7c7f85;
+
+  --info-bg: #222d3f;      --info-fg: #6aa8ff;
+  --warning-bg: #373124;   --warning-fg: #ffc53d;
+  --danger-bg: #37212b;    --danger-fg: #ff5470;
+  --success-bg: #1b3431;   --success-fg: #3ddc97;
+  --violet-bg: #2c2b3f;    --violet-fg: #b497ff;
+  --teal-bg: #1a3337;      --teal-fg: #33d6c4;
+  --neutral-bg: #2b2e35;   --neutral-fg: #a9adb8;
+
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-20: 20px; --space-24: 24px; --space-32: 32px; --space-48: 48px;
+  --radius-none: 0; --radius-control: 4px;
+  --border-hair: 1px; --border-control: 2px;
+
+  --dur-fast: 120ms; --dur-med: 200ms; --dur-slow: 280ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --font-display: 'Tektur', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+}

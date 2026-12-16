@@ -1,0 +1,30 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg-window);
+  color: var(--text-primary);
+  font: 400 15px/24px var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+h1, h2, h3, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--text-on-accent); }
+* { scrollbar-width: thin; scrollbar-color: var(--line-hair) var(--bg-window); }
+
+.t-title { font: 700 40px/48px var(--font-display); letter-spacing: -0.01em; }
+.t-heading { font: 700 28px/36px var(--font-display); }
+.t-verdict { font: 700 26px/32px var(--font-display); letter-spacing: -0.005em; }
+.t-owner { font: 600 15px/24px var(--font-body); }
+.t-label { font: 500 16px/24px var(--font-body); }
+.t-mono-b { font: 700 12px/16px var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.t-body-l { font: 400 17px/26px var(--font-body); }
+.t-body { font: 400 15px/24px var(--font-body); }
+.t-body-s { font: 400 14px/20px var(--font-body); }
+.t-caption { font: 400 12px/16px var(--font-body); }
+.t-mono { font: 500 12px/16px var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.t-mono-value { font: 500 13px/20px var(--font-mono); }
+.muted { color: var(--text-secondary); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
